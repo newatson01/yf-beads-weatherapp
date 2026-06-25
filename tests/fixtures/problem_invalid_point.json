@@ -1,0 +1,8 @@
+{
+  "correlationId": "test-correlation-id",
+  "title": "Invalid Point",
+  "type": "https://api.weather.gov/problems/InvalidPoint",
+  "status": 404,
+  "detail": "'25.7617,-80.1918' is not a valid point",
+  "instance": "https://api.weather.gov/requests/test"
+}

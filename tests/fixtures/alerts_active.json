@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "urn:oid:2.49.0.1.840.0.test-alert-1",
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "event": "Heat Advisory",
+        "severity": "Moderate",
+        "headline": "Heat Advisory issued for Benton County until tomorrow evening",
+        "description": "Hot afternoons through tomorrow. Stay hydrated.",
+        "instruction": "Drink plenty of fluids and stay in air-conditioned rooms."
+      }
+    }
+  ]
+}

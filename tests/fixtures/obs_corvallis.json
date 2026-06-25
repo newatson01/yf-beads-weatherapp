@@ -1,0 +1,20 @@
+{
+  "id": "https://api.weather.gov/stations/KCVO/observations/2026-06-25T14:55:00+00:00",
+  "type": "Feature",
+  "geometry": {"type": "Point", "coordinates": [-123.281, 44.497]},
+  "properties": {
+    "@id": "https://api.weather.gov/stations/KCVO/observations/2026-06-25T14:55:00+00:00",
+    "station": "https://api.weather.gov/stations/KCVO",
+    "timestamp": "2026-06-25T14:55:00+00:00",
+    "textDescription": "Mostly Cloudy",
+    "temperature": {"unitCode": "wmoUnit:degC", "value": 17.8, "qualityControl": "V"},
+    "dewpoint": {"unitCode": "wmoUnit:degC", "value": 12.2, "qualityControl": "V"},
+    "windDirection": {"unitCode": "wmoUnit:degree_(angle)", "value": 230, "qualityControl": "V"},
+    "windSpeed": {"unitCode": "wmoUnit:km_h-1", "value": 11.2, "qualityControl": "V"},
+    "barometricPressure": {"unitCode": "wmoUnit:Pa", "value": 101800, "qualityControl": "V"},
+    "visibility": {"unitCode": "wmoUnit:m", "value": 16000, "qualityControl": "V"},
+    "relativeHumidity": {"unitCode": "wmoUnit:percent", "value": 70.0, "qualityControl": null},
+    "heatIndex": {"unitCode": "wmoUnit:degC", "value": null, "qualityControl": null},
+    "windChill": {"unitCode": "wmoUnit:degC", "value": null, "qualityControl": null}
+  }
+}

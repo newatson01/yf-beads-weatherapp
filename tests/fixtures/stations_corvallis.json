@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-123.281, 44.497]},
+      "properties": {
+        "stationIdentifier": "KCVO",
+        "name": "Corvallis Municipal Airport",
+        "timeZone": "America/Los_Angeles"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-123.288, 44.581]},
+      "properties": {
+        "stationIdentifier": "KEUG",
+        "name": "Eugene Mahlon Sweet Field",
+        "timeZone": "America/Los_Angeles"
+      }
+    }
+  ]
+}
