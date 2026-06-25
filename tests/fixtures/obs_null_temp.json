@@ -1,0 +1,16 @@
+{
+  "type": "Feature",
+  "geometry": {"type": "Point", "coordinates": [-123.288, 44.581]},
+  "properties": {
+    "station": "https://api.weather.gov/stations/KEUG",
+    "timestamp": "2026-06-25T14:55:00+00:00",
+    "textDescription": "Unknown",
+    "temperature": {"unitCode": "wmoUnit:degC", "value": null, "qualityControl": "Z"},
+    "dewpoint": {"unitCode": "wmoUnit:degC", "value": null, "qualityControl": "Z"},
+    "windDirection": {"unitCode": "wmoUnit:degree_(angle)", "value": null, "qualityControl": "Z"},
+    "windSpeed": {"unitCode": "wmoUnit:km_h-1", "value": null, "qualityControl": "Z"},
+    "barometricPressure": {"unitCode": "wmoUnit:Pa", "value": null, "qualityControl": "Z"},
+    "visibility": {"unitCode": "wmoUnit:m", "value": null, "qualityControl": "Z"},
+    "relativeHumidity": {"unitCode": "wmoUnit:percent", "value": null, "qualityControl": null}
+  }
+}

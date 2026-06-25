@@ -1,0 +1,14 @@
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+    "updated": "2026-06-25T12:00:00+00:00",
+    "units": "us",
+    "periods": [
+      {"number": 1, "name": "",  "startTime": "2026-06-25T09:00:00-07:00", "endTime": "2026-06-25T10:00:00-07:00", "isDaytime": true, "temperature": 64, "temperatureUnit": "F", "windSpeed": "5 mph", "windDirection": "NW", "shortForecast": "Sunny", "probabilityOfPrecipitation": {"unitCode":"wmoUnit:percent","value": 0}},
+      {"number": 2, "name": "",  "startTime": "2026-06-25T10:00:00-07:00", "endTime": "2026-06-25T11:00:00-07:00", "isDaytime": true, "temperature": 67, "temperatureUnit": "F", "windSpeed": "5 mph", "windDirection": "NW", "shortForecast": "Sunny", "probabilityOfPrecipitation": {"unitCode":"wmoUnit:percent","value": 0}},
+      {"number": 3, "name": "",  "startTime": "2026-06-25T11:00:00-07:00", "endTime": "2026-06-25T12:00:00-07:00", "isDaytime": true, "temperature": 71, "temperatureUnit": "F", "windSpeed": "7 mph", "windDirection": "NW", "shortForecast": "Sunny", "probabilityOfPrecipitation": {"unitCode":"wmoUnit:percent","value": 0}},
+      {"number": 4, "name": "",  "startTime": "2026-06-25T12:00:00-07:00", "endTime": "2026-06-25T13:00:00-07:00", "isDaytime": true, "temperature": 74, "temperatureUnit": "F", "windSpeed": "7 mph", "windDirection": "NW", "shortForecast": "Sunny", "probabilityOfPrecipitation": {"unitCode":"wmoUnit:percent","value": 5}}
+    ]
+  }
+}

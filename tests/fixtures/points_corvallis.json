@@ -1,0 +1,34 @@
+{
+  "@context": ["https://geojson.org/geojson-ld/geojson-context.jsonld"],
+  "id": "https://api.weather.gov/points/44.5646,-123.262",
+  "type": "Feature",
+  "geometry": {"type": "Point", "coordinates": [-123.262, 44.5646]},
+  "properties": {
+    "@id": "https://api.weather.gov/points/44.5646,-123.262",
+    "@type": "wx:Point",
+    "cwa": "PQR",
+    "forecastOffice": "https://api.weather.gov/offices/PQR",
+    "gridId": "PQR",
+    "gridX": 105,
+    "gridY": 87,
+    "forecast": "https://api.weather.gov/gridpoints/PQR/105,87/forecast",
+    "forecastHourly": "https://api.weather.gov/gridpoints/PQR/105,87/forecast/hourly",
+    "forecastGridData": "https://api.weather.gov/gridpoints/PQR/105,87",
+    "observationStations": "https://api.weather.gov/gridpoints/PQR/105,87/stations",
+    "relativeLocation": {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-123.262, 44.5646]},
+      "properties": {
+        "city": "Corvallis",
+        "state": "OR",
+        "distance": {"unitCode": "wmoUnit:m", "value": 0},
+        "bearing": {"unitCode": "wmoUnit:degree_(angle)", "value": 0}
+      }
+    },
+    "forecastZone": "https://api.weather.gov/zones/forecast/ORZ005",
+    "county": "https://api.weather.gov/zones/county/ORC003",
+    "fireWeatherZone": "https://api.weather.gov/zones/fire/ORZ605",
+    "timeZone": "America/Los_Angeles",
+    "radarStation": "KRTX"
+  }
+}

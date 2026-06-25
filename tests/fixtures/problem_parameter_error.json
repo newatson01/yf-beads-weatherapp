@@ -1,0 +1,10 @@
+{
+  "correlationId": "test-correlation-id",
+  "title": "Bad Request",
+  "type": "https://api.weather.gov/problems/BadRequest",
+  "status": 400,
+  "detail": "Parameter validation failure",
+  "parameterErrors": [
+    {"parameter": "point", "message": "Does not match required format"}
+  ]
+}
