@@ -19,6 +19,29 @@ from . import __version__, config
 CONSOLE = Console()
 
 
+class _DefaultGroup(click.Group):
+    """A click.Group that falls back to a default subcommand when the first
+    positional arg is not a known subcommand.
+
+    This lets `weather 97330` route to the `show` subcommand while
+    `weather config get X` still resolves `config` as a subcommand. Click's
+    own greedy positional parsing on the root group cannot disambiguate the
+    two without this.
+    """
+
+    def __init__(self, *args, default_cmd: str = "show", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.default_cmd = default_cmd
+
+    def resolve_command(self, ctx, args):
+        try:
+            return super().resolve_command(ctx, args)
+        except click.UsageError:
+            # First arg is not a known subcommand. Insert the default.
+            args.insert(0, self.default_cmd)
+            return super().resolve_command(ctx, args)
+
+
 def _print_about() -> None:
     body = (
         f"weather-cli {__version__}\n\n"
@@ -32,8 +55,26 @@ def _print_about() -> None:
     click.echo(body)
 
 
-@click.group(invoke_without_command=True, context_settings={"help_option_names": ["-h", "--help"]})
+@click.group(
+    cls=_DefaultGroup,
+    default_cmd="show",
+    invoke_without_command=True,
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
 @click.version_option(__version__, prog_name="weather")
+@click.pass_context
+def main(ctx: click.Context) -> None:
+    """Interactive weather for the terminal, backed by api.weather.gov.
+
+    With no arguments, renders the saved home location. Positional args
+    (`weather 97330`, `weather "Corvallis, OR"`) are routed to `show`.
+    """
+    if ctx.invoked_subcommand is None:
+        # `weather` with no args → invoke `show` with no location.
+        ctx.invoke(show)
+
+
+@main.command("show", context_settings={"help_option_names": ["-h", "--help"]})
 @click.argument("location", required=False)
 @click.option("--lat", type=float, help="Latitude (use with --lon).")
 @click.option("--lon", type=float, help="Longitude (use with --lat).")
@@ -48,26 +89,19 @@ def _print_about() -> None:
 @click.option("--alerts", is_flag=True, help="Show active alerts only.")
 @click.option("-j", "--json", "as_json", is_flag=True, help="Emit machine-readable JSON.")
 @click.option("--clear-cache", is_flag=True, help="Wipe cache.json and geocode.json.")
-@click.option("--config", "config_path", type=click.Path(), help="Override config file path.")
-@click.pass_context
-def main(
-    ctx: click.Context,
-    location: str | None,
-    lat: float | None,
-    lon: float | None,
-    units: str | None,
-    current: bool,
-    hourly: bool,
-    seven_day: bool,
-    alerts: bool,
-    as_json: bool,
-    clear_cache: bool,
-    config_path: str | None,
+def show(
+    location: str | None = None,
+    lat: float | None = None,
+    lon: float | None = None,
+    units: str | None = None,
+    current: bool = False,
+    hourly: bool = False,
+    seven_day: bool = False,
+    alerts: bool = False,
+    as_json: bool = False,
+    clear_cache: bool = False,
 ) -> None:
-    """Interactive weather for the terminal, backed by api.weather.gov."""
-    if ctx.invoked_subcommand is not None:
-        return
-
+    """Render the weather for LOCATION (or the saved home location)."""
     if clear_cache:
         from . import cache as cache_mod
 
@@ -82,8 +116,8 @@ def main(
     sections = _select_sections(current, hourly, seven_day, alerts)
 
     try:
-        from .nws.fetch import fetch_bundle
-        from .geocode import resolve
+        from .nws.fetch import fetch_bundle  # noqa: F401  (import side-effects)
+        from .geocode import resolve  # noqa: F401
     except Exception as exc:
         raise click.ClickException(f"weather is not fully built yet: {exc}") from exc
 
