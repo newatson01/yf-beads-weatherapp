@@ -80,9 +80,14 @@ def set(key: str, value: Any) -> None:
     parts = key.split(".")
     cur: dict[str, Any] = cfg
     for part in parts[:-1]:
-        cur = cur.setdefault(part, {})
-        if not isinstance(cur, dict):
-            raise ValueError(f"config path {key!r} is not addressable")
+        nxt = cur.get(part)
+        if not isinstance(nxt, dict):
+            # Build (or rebuild) the intermediate table. This also upgrades a
+            # scalar shorthand into its canonical table form — e.g. setting
+            # `home.input` over an existing bare `home = "59875"`.
+            nxt = {}
+            cur[part] = nxt
+        cur = nxt
     cur[parts[-1]] = value
     save(cfg)
 
