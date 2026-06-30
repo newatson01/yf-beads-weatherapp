@@ -21,25 +21,36 @@ CONSOLE = Console()
 
 class _DefaultGroup(click.Group):
     """A click.Group that falls back to a default subcommand when the first
-    positional arg is not a known subcommand.
+    arg belongs to that subcommand rather than the group.
 
-    This lets `weather 97330` route to the `show` subcommand while
-    `weather config get X` still resolves `config` as a subcommand. Click's
-    own greedy positional parsing on the root group cannot disambiguate the
-    two without this.
+    This lets `weather 97330` and `weather --current` route to the `show`
+    subcommand while `weather config get X` still resolves `config` and
+    `weather --help` / `--version` stay on the group.
+
+    The rerouting happens in `parse_args` (not `resolve_command`): click parses
+    the group's own options *before* command resolution, so an unknown option
+    like `--current` raises "No such option" during parsing — too early for a
+    `resolve_command` fallback to catch. Injecting the default command name at
+    the front of the arg list before parsing sends those tokens to `show`.
     """
 
     def __init__(self, *args, default_cmd: str = "show", **kwargs):
         super().__init__(*args, **kwargs)
         self.default_cmd = default_cmd
 
-    def resolve_command(self, ctx, args):
-        try:
-            return super().resolve_command(ctx, args)
-        except click.UsageError:
-            # First arg is not a known subcommand. Insert the default.
-            args.insert(0, self.default_cmd)
-            return super().resolve_command(ctx, args)
+    def parse_args(self, ctx, args):
+        if args and args[0] not in self.commands:
+            first = args[0]
+            # Leave the group's own options (`--help`, `-h`, `--version`)
+            # alone; route everything else (positionals and show's options)
+            # to the default subcommand.
+            is_group_option = first.startswith("-") and any(
+                first in param.opts or first in param.secondary_opts
+                for param in self.get_params(ctx)
+            )
+            if not is_group_option:
+                args = [self.default_cmd, *args]
+        return super().parse_args(ctx, args)
 
 
 def _print_about() -> None:
