@@ -165,7 +165,7 @@ def _resolve_location(location, lat, lon, cfg):
         return Location(lat=float(lat), lon=float(lon), label=f"{lat:.4f},{lon:.4f}")
     if location:
         return resolve(location)
-    home_input = cfg.get("home", {}).get("input")
+    home_input = config.home_input(cfg)
     if isinstance(home_input, dict) and "lat" in home_input and "lon" in home_input:
         from .geocode.types import Location
 

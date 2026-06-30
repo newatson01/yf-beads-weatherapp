@@ -93,9 +93,24 @@ def contact_is_configured(cfg: dict[str, Any] | None = None) -> bool:
     return contact not in _PLACEHOLDER_CONTACTS
 
 
+def home_input(cfg: dict[str, Any] | None = None) -> Any:
+    """Return the effective home input value.
+
+    Accepts both the canonical table form (`[home] input = "..."`) and the
+    bare-string shorthand a hand-edit or `config set home <x>` produces
+    (`home = "..."`). Returns the inner value in either case (a string, a
+    `{lat, lon}` dict, or None/"" when unset).
+    """
+    cfg = cfg if cfg is not None else load()
+    home = cfg.get("home")
+    if isinstance(home, dict):
+        return home.get("input")
+    return home
+
+
 def home_is_configured(cfg: dict[str, Any] | None = None) -> bool:
     cfg = cfg if cfg is not None else load()
-    home = cfg.get("home", {}).get("input")
+    home = home_input(cfg)
     if isinstance(home, dict):
         return "lat" in home and "lon" in home
     return bool(home and str(home).strip())
